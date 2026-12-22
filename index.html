@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trilha do Saber — Expedição Ilustrada</title>
+<title>Trilha do Saber — jogo de tabuleiro e conhecimento online grátis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1223,6 +1223,18 @@ button, select, input { touch-action: manipulation; }
       z-index: 175; pointer-events: none;
     }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#09111e">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<meta name="description" content="Jogo de tabuleiro com perguntas para 2 a 8 jogadores, de 10 a 60+ anos. Grátis, no navegador, com opção de instalar no celular e jogar offline.">
+<meta name="author" content="Socrates Pires Cardoso">
+<link rel="canonical" href="https://socratespires10-tech.github.io/defts/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trilha do Saber — jogo de tabuleiro e conhecimento online grátis">
+<meta property="og:description" content="Jogo de tabuleiro com perguntas para 2 a 8 jogadores, de 10 a 60+ anos. Grátis, no navegador, com opção de instalar no celular e jogar offline.">
+<meta property="og:url" content="https://socratespires10-tech.github.io/defts/">
+<meta property="og:image" content="https://socratespires10-tech.github.io/defts/previa.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Trilha do Saber", "description": "Jogo de tabuleiro com perguntas para 2 a 8 jogadores, de 10 a 60+ anos. Grátis, no navegador, com opção de instalar no celular e jogar offline.", "url": "https://socratespires10-tech.github.io/defts/", "image": "https://socratespires10-tech.github.io/defts/previa.png", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Socrates Pires Cardoso"}, "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 8}, "typicalAgeRange": "10-", "gamePlatform": "Navegador", "isAccessibleForFree": true}</script>
 </head>
 <body>
 
@@ -2482,6 +2494,14 @@ function launchConfetti(duration = 10000) {
 function hideVictory() {
   document.getElementById('victoryScreen').classList.add('hidden');
 }
+</script>
+<button type="button" id="installBtn" class="hidden" style="position:fixed;left:12px;bottom:12px;z-index:100000">⬇ Instalar jogo</button>
+<script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installEvt=null;const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;installBtn.classList.remove('hidden');});
+installBtn.addEventListener('click',async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;installBtn.classList.add('hidden');});
+window.addEventListener('appinstalled',()=>installBtn.classList.add('hidden'));
 </script>
 </body>
 </html>
