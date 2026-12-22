@@ -25,7 +25,7 @@
   const msg = t => { const el = $('olMsg'); if (el) el.textContent = t; };
 
   const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'secondary'; btn.textContent = 'JOGAR EM REDE';
+  btn.type = 'button'; btn.className = 'secondary'; btn.textContent = '🧭 JOGAR EM REDE';
   btn.onclick = () => open(`<h2 class="ol-title">🧭 Jogar em rede</h2>
     <label for="olHostName">Seu nome</label><input id="olHostName" maxlength="16" autocomplete="off">
     <button type="button" class="ol-orange" data-ol="create">CRIAR SALA</button>

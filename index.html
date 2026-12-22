@@ -1269,7 +1269,6 @@ button, select, input { touch-action: manipulation; }
       </div>
     </div>
 
-    <button type="button" id="gateSkipBtn" class="gate-skip-btn">Pular abertura</button>
   </div>
 
   
@@ -2283,6 +2282,13 @@ function toggleMusicPanel() {
   ['pointerdown','touchend','click','keydown'].forEach(ev => document.addEventListener(ev, unlock, true));
 })();
 
+/* ===== Pausa a música ao sair da aba e retoma ao voltar ===== */
+document.addEventListener('visibilitychange', () => {
+  const audio = document.getElementById('bgMusic');
+  if (document.hidden) audio.pause();
+  else if (musicStarted && !musicMuted) audio.play().catch(() => {});
+});
+
 /* ===== Som de início ao clicar em JOGAR ===== */
 function playIntroSound() {
   if (!soundEnabled) return;
@@ -2300,7 +2306,6 @@ function playIntroSound() {
     (() => {
       const gate = document.getElementById('startGate');
       const enterBtn = document.getElementById('gateEnterBtn');
-      const skipBtn = document.getElementById('gateSkipBtn');
       const canvas = document.getElementById('goldParticles');
       const ctx = canvas.getContext('2d');
 
@@ -2350,7 +2355,6 @@ function playIntroSound() {
       }
 
       enterBtn.addEventListener('click', finishGate);
-      skipBtn.addEventListener('click', finishGate);
 
       const particles = [];
       function resizeCanvas() {
