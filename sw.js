@@ -1,5 +1,5 @@
-const CACHE='trilha-8fb0939f';
-const FILES=["./", "index.html", "manifest.webmanifest", "audio/musica.mp3", "img/08941b8f.webp", "img/11717a80.webp", "img/3807a13c.webp", "img/5a7993c3.webp", "img/739ee81d.webp", "img/75f85549.webp", "img/7c227042.webp", "img/82484ef3.webp", "img/911fe95d.webp", "img/95c89995.webp", "img/a6983031.webp", "img/b750cb15.webp", "img/cce83dfd.webp", "img/e91d152e.webp", "img/ea6b9179.webp", "img/icone-192.png", "img/icone-512.png"];
+const CACHE='trilha-sala-1';
+const FILES=["./", "index.html", "online.js", "online.css", "img/painel-bussola.webp", "img/painel-folhas.webp", "manifest.webmanifest", "audio/musica.mp3", "img/08941b8f.webp", "img/11717a80.webp", "img/3807a13c.webp", "img/5a7993c3.webp", "img/739ee81d.webp", "img/75f85549.webp", "img/7c227042.webp", "img/82484ef3.webp", "img/911fe95d.webp", "img/95c89995.webp", "img/a6983031.webp", "img/b750cb15.webp", "img/cce83dfd.webp", "img/e91d152e.webp", "img/ea6b9179.webp", "img/icone-192.png", "img/icone-512.png"];
 const FONT="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(CACHE);

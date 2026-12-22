@@ -1,0 +1,18 @@
+#onlineBox{position:fixed;inset:0;z-index:9000;background:rgba(9,17,30,.85);display:flex;overflow:auto;padding:16px}
+#onlineBox.hidden{display:none}
+.ol-panel{margin:auto;width:min(100%,380px);position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 22px 18px;text-align:center;color:#4a2c10;background:#fbf0d6;border:3px solid #c59b57;border-radius:20px;box-shadow:inset 0 0 0 6px #fbf0d6,inset 0 0 0 7px #dcc08a}
+.ol-panel::before,.ol-panel::after{content:"";position:absolute;width:62px;height:70px;background:center/contain no-repeat;pointer-events:none}
+.ol-panel::before{top:2px;left:2px;background-image:url(img/painel-bussola.webp)}
+.ol-panel::after{top:2px;right:2px;height:80px;background-image:url(img/painel-folhas.webp)}
+.ol-panel p{margin:0;color:#4a2c10}
+.ol-panel .ol-title{margin:14px 0 4px;font-size:20px;color:#4a2c10;text-transform:uppercase}
+.ol-panel label{text-align:left;font-weight:800}
+.ol-panel input{width:100%;box-sizing:border-box;padding:12px;font-size:18px;text-align:center;background:#fffaf0;color:#4a2c10;border:4px double #b8863b;border-radius:8px}
+.ol-code{border:4px double #b8863b;border-left:8px solid #4a9bb5;border-right:8px solid #4a9bb5;border-radius:10px;padding:8px}
+.ol-code b{display:block;font-size:34px;letter-spacing:8px}
+.ol-row{display:flex;justify-content:space-between;padding:10px 14px;background:#fff3da;border:2px solid #dcc08a;border-radius:10px;font-weight:700}
+.ol-wait{opacity:.65}
+#onlineBox button.ol-orange,#onlineBox button.ol-green{color:#fff;font-weight:800;border:3px solid #e3bd6b;border-radius:10px;padding:12px}
+#onlineBox button.ol-orange{background:#d98a1f}
+#onlineBox button.ol-green{background:#5c8a2b}
+#onlineBox button.ol-link{background:none;border:0;box-shadow:none;color:#7a5a30;text-decoration:underline}
