@@ -1,0 +1,2487 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilha do Saber — Expedição Ilustrada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root {
+  --bg-deep: #09111e;
+  --bg-navy: #0f1b2e;
+  --panel-dark: #132238;
+  --panel-card: #182a45;
+  --panel-border: rgba(245, 198, 107, 0.28);
+  --gold-light: #ffe39f;
+  --gold: #f5c66b;
+  --gold-deep: #c9862c;
+  --parchment: #f2e4c6;
+  --text-main: #f7f4ec;
+  --text-muted: #a6b7ce;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(9, 17, 30, 0.72) 0%, rgba(13, 24, 41, 0.86) 100%),
+    url('img/739ee81d.webp') center/cover fixed no-repeat,
+    radial-gradient(circle at 50% 0%, #1d3557 0%, #0d1829 55%, #070d17 100%);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  margin-top: 0;
+  letter-spacing: 0.04em;
+}
+
+button, select, input { font-family: inherit; font-size: inherit; }
+
+button {
+  border: 1px solid rgba(255, 240, 195, 0.45);
+  border-radius: 12px;
+  padding: 11px 18px;
+  background: linear-gradient(180deg, #f9d98c 0%, #e5a93c 55%, #c78322 100%);
+  color: #1c1407;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 24px rgba(245, 198, 107, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+button.secondary {
+  background: linear-gradient(180deg, #253b5c 0%, #192942 100%);
+  color: var(--text-main);
+  border: 1px solid rgba(245, 198, 107, 0.32);
+}
+
+button.amber-btn {
+  background: linear-gradient(180deg, #f0b956 0%, #c98226 100%);
+  color: #1b1205;
+}
+
+button.parchment-btn {
+  background: linear-gradient(180deg, #e8d5ad 0%, #cbb07a 100%);
+  color: #241a0b;
+}
+
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.hidden { display: none !important; }
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sub { color: var(--text-muted); font-size: 13px; }
+
+/* ==================== LOBBY / LOGIN ==================== */
+.lobby-screen {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 24px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(245, 198, 107, 0.12), transparent 48%),
+    url('img/739ee81d.webp') center/cover no-repeat,
+    linear-gradient(180deg, #0b1526 0%, #0f1d33 50%, #09111f 100%);
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.compass-emblem-wrap {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(245, 198, 107, 0.55);
+  box-shadow: 0 0 26px rgba(245, 198, 107, 0.42);
+  background: #0b1526;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.compass-emblem-wrap img {
+  width: 114%;
+  height: 114%;
+  object-fit: cover;
+}
+
+.hero-brand h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.02;
+  margin: 0 0 4px;
+  background: linear-gradient(180deg, #fff1c7 0%, #f4c363 55%, #c78326 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.65));
+}
+
+.hero-brand p { margin: 0; color: #d8c7a6; font-size: 14px; letter-spacing: 0.08em; }
+
+.lobby-grid {
+  width: min(1220px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.95fr);
+  gap: 20px;
+}
+
+.lobby-panel {
+  background: linear-gradient(165deg, rgba(24, 41, 68, 0.90), rgba(14, 25, 43, 0.94));
+  border: 1.5px solid rgba(245, 198, 107, 0.38);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.lobby-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(245, 198, 107, 0.18);
+}
+
+.lobby-header-row h2 { font-size: 17px; color: var(--gold-light); margin: 0; }
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #0f1b2e;
+  border: 1px solid rgba(245, 198, 107, 0.35);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+.count-pill select {
+  background: transparent;
+  border: 0;
+  color: var(--gold-light);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.count-pill select option { background: #132238; color: #fff; }
+
+.player-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+}
+
+.lobby-player-card {
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  background: linear-gradient(180deg, rgba(29, 49, 80, 0.92) 0%, rgba(16, 28, 48, 0.96) 100%);
+  border: 2px solid var(--p-color, #4da3ff);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.lobby-player-card:hover { transform: translateY(-3px); }
+
+.avatar-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 3px solid var(--p-color, #4da3ff);
+  background: #14243d;
+  box-shadow: 0 0 20px var(--p-glow, rgba(77, 163, 255, 0.45));
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-ring img {
+  width: 118%;
+  height: 118%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatar-swap-hint {
+  position: absolute;
+  bottom: 0;
+  inset-x: 0;
+  background: rgba(9, 17, 30, 0.85);
+  font-size: 9px;
+  color: var(--gold-light);
+  padding: 2px 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.avatar-ring:hover .avatar-swap-hint { opacity: 1; }
+
+.player-slot-title { font-weight: 800; font-size: 13px; color: #fff; margin-bottom: 6px; }
+
+.lobby-player-card input {
+  width: 100%;
+  background: rgba(9, 17, 30, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 7px 10px;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.card-footer-status {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+}
+
+.ready-badge { display: inline-flex; align-items: center; gap: 6px; color: #9df0c6; font-weight: 700; }
+.color-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--p-color); cursor: pointer; }
+
+.saved-profiles-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(245, 198, 107, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mode-box {
+  background: rgba(10, 18, 32, 0.68);
+  border: 1px solid rgba(245, 198, 107, 0.24);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.mode-box select {
+  width: 100%;
+  background: #14243d;
+  color: var(--gold-light);
+  border: 1px solid rgba(245, 198, 107, 0.4);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.rules-preview-card {
+  background: linear-gradient(160deg, rgba(29, 49, 79, 0.85), rgba(14, 24, 42, 0.92));
+  border: 1px solid rgba(245, 198, 107, 0.28);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.rules-preview-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.rules-illustration {
+  width: 100%;
+  max-height: 92px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin: 6px 0 4px;
+}
+
+.lobby-cta-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn-start-hero { padding: 14px 32px; font-size: 16px; border-radius: 14px; }
+
+/* ==================== GAMEPLAY LAYOUT ==================== */
+.game-header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+  background: linear-gradient(180deg, rgba(11, 20, 35, 0.96), rgba(15, 27, 46, 0.92));
+  border-bottom: 1.5px solid rgba(245, 198, 107, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.header-brand strong { font-family: 'Cinzel', serif; font-size: 18px; color: var(--gold-light); }
+
+.header-compass-mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  background: #0b1526;
+}
+
+.header-compass-mini img {
+  width: 114%;
+  height: 114%;
+  object-fit: cover;
+}
+
+.turn-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(10, 18, 32, 0.85);
+  border: 1px solid rgba(245, 198, 107, 0.35);
+  border-radius: 999px;
+  padding: 6px 18px;
+}
+
+.turn-pill-round {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 12px;
+  padding-right: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.turn-pill-player { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+
+.mini-avatar-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  display: inline-grid;
+  place-items: center;
+  background: #1c3152;
+}
+
+.mini-avatar-dot img {
+  width: 118%;
+  height: 118%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+.game-main {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 16px 20px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: start;
+}
+
+.map-stage { display: flex; flex-direction: column; gap: 14px; }
+
+.parchment-frame {
+  position: relative;
+  border-radius: 20px;
+  padding: 8px;
+  background: linear-gradient(135deg, #d7be8a 0%, #f3e4c3 50%, #c8ab72 100%);
+  border: 3px solid #9e7738;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+}
+
+.map-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1024 / 584;
+  min-height: 430px;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 2px solid #7d5b28;
+  background: #1f3b2e;
+}
+
+.map-svg { width: 100%; height: 100%; display: block; user-select: none; }
+
+.tile-hotspot { cursor: pointer; }
+.tile-hotspot:hover circle { stroke: #fff4b8; stroke-opacity: 0.85; fill: rgba(255, 235, 160, 0.16); }
+
+.tile-active-ring {
+  animation: ringPulse 1.5s infinite ease-in-out;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.24); opacity: 0.35; }
+}
+
+.pawn-group {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.pawn-bob { animation: pawnFloat 1.5s infinite ease-in-out; }
+@keyframes pawnFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+
+.board-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.board-controls-bar button { min-width: 175px; padding: 13px 20px; font-size: 14px; text-transform: uppercase; }
+
+/* ==================== SIDEBAR ==================== */
+.game-sidebar { display: flex; flex-direction: column; gap: 14px; }
+
+.side-card {
+  background: linear-gradient(165deg, rgba(23, 39, 65, 0.95), rgba(14, 24, 42, 0.97));
+  border: 1.5px solid rgba(245, 198, 107, 0.3);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.side-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gold-light);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(245, 198, 107, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.participants-list { display: flex; flex-direction: column; gap: 8px; }
+
+.participant-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  background: rgba(10, 18, 32, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+}
+
+.participant-row.is-turn {
+  border-color: var(--gold);
+  background: linear-gradient(90deg, rgba(245, 198, 107, 0.16), rgba(16, 29, 50, 0.85));
+}
+
+.p-avatar-sm {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--p-color);
+  background: #192d4a;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.p-avatar-sm img {
+  width: 118%;
+  height: 118%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.p-meta { flex: 1; min-width: 0; }
+.p-meta strong { display: block; font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-meta span { font-size: 12px; color: var(--gold); font-weight: 700; }
+
+.p-house-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: #dce7f7;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.cards-hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+
+.tactical-card {
+  border-radius: 11px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 1.5px solid rgba(255, 240, 190, 0.55);
+  cursor: pointer;
+  transition: transform 0.18s ease;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92px;
+}
+
+.tactical-card:hover { transform: translateY(-4px) scale(1.03); }
+.card-theme-Proteção { background: linear-gradient(165deg, #2d5d9f, #18345e); }
+.card-theme-Bônus { background: linear-gradient(165deg, #2c8a63, #174f38); }
+.card-theme-Risco { background: linear-gradient(165deg, #a83b4e, #611d2a); }
+.card-theme-Desafio { background: linear-gradient(165deg, #c98628, #75490e); }
+.card-theme-Conhecimento { background: linear-gradient(165deg, #6949a8, #382263); }
+.card-theme-Surpresa { background: linear-gradient(165deg, #2c7d8c, #164752); }
+
+.tactical-card .c-icon { font-size: 24px; }
+.tactical-card .c-title { font-size: 11px; font-weight: 800; }
+.tactical-card .c-use { font-size: 9px; text-transform: uppercase; background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 6px; color: var(--gold-light); }
+
+.stats-rows { display: flex; flex-direction: column; gap: 8px; }
+.stat-line { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 10px; background: rgba(10, 18, 32, 0.55); font-size: 13px; }
+.stat-line span { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+.stat-line strong { color: var(--gold-light); font-size: 15px; }
+
+/* ==================== MODALS ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 19, 0.82);
+  backdrop-filter: blur(7px);
+  display: none;
+  place-items: center;
+  padding: 16px;
+  z-index: 40;
+}
+.modal-backdrop.show { display: grid; }
+
+.modal-box {
+  width: min(620px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: linear-gradient(165deg, #1d3150 0%, #101d31 100%);
+  border: 2px solid rgba(245, 198, 107, 0.48);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+}
+
+.modal-box h2 { font-size: 22px; color: var(--gold-light); margin: 4px 0 10px; }
+
+.question-parchment {
+  background: linear-gradient(180deg, #f6ead2 0%, #e7d4ae 100%);
+  color: #23190b;
+  border: 2px solid #b58c48;
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 14px 0;
+}
+
+.answers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.answers-grid button {
+  background: linear-gradient(180deg, #273e61 0%, #192942 100%);
+  color: #f7f4ec;
+  border: 1.5px solid rgba(245, 198, 107, 0.3);
+  justify-content: flex-start;
+  text-align: left;
+  padding: 12px 14px;
+  box-shadow: none;
+}
+.answers-grid button.correct { background: linear-gradient(180deg, #289668, #196947) !important; border-color: #8cf5c6 !important; }
+.answers-grid button.wrong { background: linear-gradient(180deg, #b83d52, #7a2231) !important; border-color: #ff9aa9 !important; }
+
+.timer-track { height: 9px; background: rgba(9, 17, 30, 0.75); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+.timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #42d392, #f5c66b, #e05268); transition: width 0.25s linear; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.modal-box select, .modal-box input { width: 100%; background: #0d1829; color: #fff; border: 1.5px solid rgba(245, 198, 107, 0.35); border-radius: 12px; padding: 11px 13px; margin: 6px 0 12px; }
+
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #233857, #132136);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  font-weight: 700;
+  padding: 11px 20px;
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  z-index: 60;
+}
+
+@media (max-width: 1040px) {
+  .lobby-grid, .game-main { grid-template-columns: minmax(0, 1fr); }
+  .game-sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+@media (max-width: 680px) {
+  .answers-grid { grid-template-columns: 1fr; }
+  .board-controls-bar button { width: 100%; }
+}
+
+
+/* ==================== RESPONSIVO (PC, tablet e celular) ==================== */
+html { -webkit-text-size-adjust: 100%; }
+body { background-attachment: scroll; }            /* 'fixed' quebra o fundo no celular */
+img, svg, video { max-width: 100%; height: auto; }
+h1 { font-size: clamp(22px, 5vw, 44px); line-height: 1.1; }
+h2 { font-size: clamp(16px, 3.5vw, 22px); }
+button, select, input { touch-action: manipulation; }
+
+/* Boas-vindas: a imagem e o botão escalam juntos */
+
+/* Lobby */
+.lobby-screen { min-height: 100vh; min-height: 100dvh; padding: clamp(14px, 3vw, 24px) clamp(12px, 3vw, 20px) 36px; }
+.lobby-grid { width: min(1220px, 100%); }
+.lobby-panel { padding: clamp(14px, 2.5vw, 22px); }
+.player-cards-grid { grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); }
+.compass-emblem-wrap { width: clamp(60px, 12vw, 86px); height: clamp(60px, 12vw, 86px); }
+
+/* Jogo */
+.game-header { flex-wrap: wrap; gap: 10px; padding: 10px clamp(10px, 2.5vw, 20px); }
+.game-main { padding: 12px clamp(10px, 2.5vw, 20px) 28px; }
+.map-stage, .parchment-frame, .map-viewport, .game-sidebar { min-width: 0; max-width: 100%; }
+.map-viewport { min-height: 0; }
+.game-sidebar { gap: 12px; }
+.header-actions { flex-wrap: wrap; }
+.board-controls-bar { flex-wrap: wrap; gap: 8px; }
+.board-controls-bar button { min-width: 0; flex: 1 1 auto; }
+.answers-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.cards-hand { grid-template-columns: repeat(auto-fill, minmax(min(78px, 100%), 1fr)); }
+
+/* Modais e avisos */
+.modal-backdrop { padding: clamp(8px, 2vw, 16px); }
+.modal-box { max-width: 100%; max-height: 92dvh; overflow: auto; }
+.modal-actions button { flex: 1 1 auto; }
+.toast-banner { max-width: calc(100vw - 24px); text-align: center; bottom: max(14px, env(safe-area-inset-bottom)); }
+
+/* Tablets e celulares grandes */
+@media (max-width: 1040px) {
+  .lobby-grid, .game-main { grid-template-columns: 1fr; }
+  .game-sidebar { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+}
+
+/* Celulares */
+@media (max-width: 680px) {
+  body { font-size: 14px; }
+  button { padding: 10px 14px; min-height: 42px; }
+  .hero-brand { flex-direction: column; gap: 10px; text-align: center; }
+  .hero-brand p { font-size: 12px; }
+  .lobby-header-row { flex-direction: column; align-items: stretch; text-align: center; }
+  .count-pill { justify-content: center; }
+  .player-cards-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lobby-player-card { padding: 10px 8px; }
+  .game-header { justify-content: center; text-align: center; }
+  .header-brand, .turn-pill, .header-actions { justify-content: center; }
+  .header-actions { width: 100%; }
+  .header-actions button { flex: 1 1 auto; }
+  .game-sidebar { grid-template-columns: 1fr; }
+  .answers-grid { grid-template-columns: 1fr; }
+  .modal-box { padding: 16px; }
+  .modal-actions { flex-direction: column; }
+  .modal-actions button { width: 100%; }
+}
+
+/* Celulares pequenos */
+@media (max-width: 380px) {
+  .player-cards-grid { grid-template-columns: 1fr; }
+  .compass-emblem-wrap { display: none; }
+}
+
+/* Celular deitado (pouca altura) */
+@media (max-height: 500px) and (orientation: landscape) {
+}
+
+
+/* ==================== PAINEL DE MÚSICA / VOLUME ==================== */
+.music-fab {
+  position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 70;
+  width: 52px; height: 52px; min-height: 0; padding: 0; border-radius: 50%; font-size: 22px;
+}
+.music-panel {
+  position: fixed; left: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 70;
+  width: min(300px, calc(100vw - 28px)); padding: 16px; border-radius: 16px;
+  background: linear-gradient(165deg, rgba(24,41,68,.96), rgba(14,25,43,.98));
+  border: 1.5px solid rgba(245,198,107,.45); box-shadow: 0 18px 46px rgba(0,0,0,.65);
+}
+.music-panel h3 { font-size: 15px; color: var(--gold-light); margin: 0 0 10px; }
+.music-row { display: flex; align-items: center; gap: 10px; }
+.music-row input[type=range] { flex: 1; accent-color: var(--gold); }
+.music-val { min-width: 42px; text-align: right; font-weight: 800; color: var(--gold-light); }
+.music-panel .music-actions { display: flex; gap: 8px; margin-top: 12px; }
+.music-panel .music-actions button { flex: 1; padding: 9px 10px; min-height: 0; font-size: 13px; }
+.music-title { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
+
+    :root {
+      --navy-950: #060b14;
+      --navy-900: #0b1627;
+      --navy-800: #13233b;
+      --gold: #f5c66b;
+      --gold-light: #ffe39f;
+      --gold-deep: #d49235;
+      --parchment: #f3e5c8;
+      --muted: rgba(243, 229, 200, 0.72);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* =====================================================================
+       ABERTURA IMERSIVA: #startGate (3 Quadros)
+       ===================================================================== */
+    #startGate {
+      --navy-950: #060b14; --navy-900: #0b1627; --navy-800: #13233b; --muted: rgba(243, 229, 200, 0.72);
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 45%, #0e1c31 0%, var(--navy-950) 72%);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    #startGate.is-leaving {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #goldParticles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .gate-map-layer {
+      position: absolute;
+      inset: -6%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(245, 198, 107, 0.22), transparent 52%),
+        repeating-linear-gradient(0deg, rgba(245, 198, 107, 0.065) 0 1px, transparent 1px 46px),
+        repeating-linear-gradient(90deg, rgba(245, 198, 107, 0.065) 0 1px, transparent 1px 46px),
+        radial-gradient(circle at 20% 80%, rgba(212, 146, 53, 0.14), transparent 40%),
+        linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 54%, #08101c 100%);
+      clip-path: circle(0% at 50% 50%);
+      opacity: 0;
+      transform: scale(1.08);
+      transition:
+        clip-path 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.85s ease,
+        transform 5.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gate-map-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 24%, rgba(245, 198, 107, 0.09) 24.3%, transparent 24.8%),
+        radial-gradient(circle at 50% 50%, transparent 40%, rgba(245, 198, 107, 0.07) 40.3%, transparent 40.8%),
+        radial-gradient(circle at 50% 50%, transparent 56%, rgba(245, 198, 107, 0.05) 56.3%, transparent 56.8%);
+      pointer-events: none;
+    }
+
+    #startGate.gate-stage-2 .gate-map-layer,
+    #startGate.gate-stage-3 .gate-map-layer {
+      opacity: 1;
+      clip-path: circle(88% at 50% 50%);
+      transform: scale(1);
+    }
+
+    .gate-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 34%, rgba(4, 8, 15, 0.84) 100%);
+    }
+
+    .gate-journal {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 560px);
+      padding: clamp(28px, 5vw, 48px) clamp(22px, 5vw, 44px);
+      border-radius: 26px;
+      border: 2px solid rgba(245, 198, 107, 0.45);
+      background: linear-gradient(180deg, rgba(14, 28, 49, 0.84) 0%, rgba(8, 16, 28, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 1px rgba(255, 227, 159, 0.16);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .gate-compass-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      box-shadow: 0 0 42px rgba(245, 198, 107, 0.24);
+    }
+
+    .gate-compass-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(245, 198, 107, 0.78);
+      animation: ringSpin 11s linear infinite;
+    }
+
+    .gate-compass-inner-ring {
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 198, 107, 0.34);
+      background: radial-gradient(circle, rgba(245, 198, 107, 0.14) 0%, rgba(6, 11, 20, 0.65) 100%);
+    }
+
+    .gate-compass-cardinal {
+      position: absolute;
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .gate-compass-cardinal.n { top: 12px; left: 50%; transform: translateX(-50%); }
+    .gate-compass-cardinal.s { bottom: 12px; left: 50%; transform: translateX(-50%); }
+    .gate-compass-cardinal.l { right: 14px; top: 50%; transform: translateY(-50%); }
+    .gate-compass-cardinal.o { left: 14px; top: 50%; transform: translateY(-50%); }
+
+    .gate-compass-needle {
+      position: relative;
+      z-index: 2;
+      width: 60px;
+      height: 60px;
+      transform: rotate(-138deg);
+      transition: transform 1.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 0 12px rgba(245, 198, 107, 0.45));
+    }
+
+    #startGate.gate-stage-2 .gate-compass-needle,
+    #startGate.gate-stage-3 .gate-compass-needle {
+      transform: rotate(0deg);
+    }
+
+    .gate-copy {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gate-kicker {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .gate-title {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(30px, 6.5vw, 48px);
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff4d4 0%, var(--gold-light) 55%, var(--gold-deep) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease 0.14s, transform 0.7s ease 0.14s;
+    }
+
+    .gate-subtitle {
+      margin: 0;
+      max-width: 38ch;
+      font-size: clamp(13.5px, 2.6vw, 15px);
+      line-height: 1.55;
+      color: var(--parchment);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease 0.26s, transform 0.7s ease 0.26s;
+    }
+
+    #startGate.gate-stage-2 .gate-kicker,
+    #startGate.gate-stage-2 .gate-title,
+    #startGate.gate-stage-2 .gate-subtitle,
+    #startGate.gate-stage-3 .gate-kicker,
+    #startGate.gate-stage-3 .gate-title,
+    #startGate.gate-stage-3 .gate-subtitle {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gate-waypoints {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .gate-waypoints .wp {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 198, 107, 0.28);
+      color: rgba(243, 229, 200, 0.78);
+      background: rgba(6, 11, 20, 0.45);
+    }
+
+    .gate-waypoints .wp.active {
+      border-color: rgba(245, 198, 107, 0.85);
+      color: var(--gold-light);
+      background: rgba(245, 198, 107, 0.14);
+      box-shadow: 0 0 18px rgba(245, 198, 107, 0.18);
+    }
+
+    /* =====================================================================
+       BOTÃO ORNAMENTAL DOURADO — INICIAR EXPEDIÇÃO
+       ===================================================================== */
+    .gate-seal-btn {
+      position: relative;
+      margin-top: 14px;
+      width: min(100%, 420px);
+      min-height: 68px;
+      padding: 12px 26px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.92) translateY(12px);
+      pointer-events: none;
+      transition:
+        opacity 0.55s ease 0.1s,
+        transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s,
+        filter 0.25s ease;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+    }
+
+    #startGate.gate-stage-3 .gate-waypoints,
+    #startGate.gate-stage-3 .gate-seal-btn {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .gate-seal-btn svg.ornament-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .gate-seal-label {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 2.7vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff3cf;
+      text-shadow:
+        0 2px 0 #3a1d04,
+        0 0 12px rgba(255, 227, 159, 0.35);
+      white-space: nowrap;
+    }
+
+    .gate-seal-btn:hover {
+      transform: scale(1.03) translateY(-2px);
+      filter: drop-shadow(0 16px 34px rgba(245, 198, 107, 0.42));
+    }
+
+    .gate-seal-btn:active {
+      transform: scale(0.98);
+    }
+
+    .gate-skip-btn {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 5;
+      background: rgba(11, 22, 39, 0.75);
+      color: var(--parchment);
+      border: 1px solid rgba(245, 198, 107, 0.38);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes ringSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =====================================================================
+       PRÉVIA DO LOBBY
+       ===================================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+      .gate-map-layer, .gate-compass-ring, .gate-compass-needle,
+      .gate-kicker, .gate-title, .gate-subtitle, .gate-waypoints,
+      .gate-seal-btn, #startGate, #lobbyPreview {
+        transition: none !important;
+        animation: none !important;
+      }
+      #startGate .gate-map-layer { clip-path: none !important; opacity: 1 !important; transform: none !important; }
+      #startGate .gate-compass-needle { transform: rotate(0deg) !important; }
+      #startGate .gate-kicker, #startGate .gate-title, #startGate .gate-subtitle,
+      #startGate .gate-waypoints, #startGate .gate-seal-btn {
+        opacity: 1 !important; transform: none !important; pointer-events: auto !important;
+      }
+    }
+  
+    /* Ajustes para não herdar os botões globais do jogo */
+    #startGate button { font-family: inherit; }
+    #startGate .gate-seal-btn, #startGate .gate-seal-btn:hover:not(:disabled), #startGate .gate-seal-btn:active {
+      box-shadow: none; border-radius: 0; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+    }
+    #startGate .gate-seal-btn:hover:not(:disabled) { transform: scale(1.03) translateY(-2px); filter: drop-shadow(0 16px 34px rgba(245, 198, 107, 0.42)); }
+    #startGate .gate-seal-btn:active { transform: scale(0.98); }
+    #startGate .gate-skip-btn, #startGate .gate-skip-btn:hover:not(:disabled) { box-shadow: none; transform: none; filter: none; min-height: 0; }
+
+
+    #startGate .gate-seal-btn { width: min(100%, 460px); min-height: 0; padding: 0; background: none; border: 0; }
+    #startGate .gate-seal-img { display: block; width: 100%; height: auto; pointer-events: none; }
+
+    /* ===== TELA DE VITÓRIA ===== */
+    #victoryScreen {
+      position: fixed; inset: 0; z-index: 160;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(4, 8, 15, 0.82); padding: 10px;
+    }
+    #victoryScreen.hidden { display: none; }
+    .victory-frame {
+      position: relative; container-type: inline-size;
+      width: min(96vw, calc(92dvh * 1344 / 756)); aspect-ratio: 1344 / 756;
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+    }
+    .victory-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .victory-name {
+      position: absolute; left: 10%; width: 80%; top: 66.2%; height: 6%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-weight: 800; white-space: nowrap;
+      font-size: 3.0cqw; line-height: 1;
+      background: linear-gradient(180deg, #fff4d4 0%, #ffe39f 50%, #d49235 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
+    }
+    .victory-points {
+      position: absolute; left: 37.2%; width: 10.7%; top: 78.7%; height: 3.8%;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 999px; border: 2px solid #fff1c2;
+      background: linear-gradient(180deg, #ffe39f 0%, #f5c66b 45%, #c9862c 100%);
+      box-shadow: 0 0 14px rgba(255, 220, 120, .75), inset 0 1px 0 rgba(255,255,255,.7);
+      font-family: 'Cinzel', serif; font-weight: 800; color: #2a1a05;
+      font-size: 1.5cqw; letter-spacing: .02em; white-space: nowrap; padding: 0 4px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.35);
+    }
+    .victory-again {
+      position: absolute; left: 36.5%; width: 27%; top: 84.5%;
+      background: none; border: 0; padding: 0; cursor: pointer;
+      box-shadow: none; min-height: 0; line-height: 0; display: block;
+    }
+    .victory-again img { display: block; width: 100%; height: auto; pointer-events: none; }
+    .victory-again:hover:not(:disabled) { transform: scale(1.03); filter: drop-shadow(0 0 14px rgba(255, 220, 120, .55)); box-shadow: none; }
+    .victory-again:active { transform: scale(0.98); }
+    .victory-again:focus-visible { outline: 3px solid #ffe39f; outline-offset: 2px; }
+
+    /* ===== ANIMAÇÃO: quadro pequeno virando ===== */
+    #flipOverlay {
+      position: fixed; inset: 0; z-index: 140;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(4, 8, 15, 0.6); pointer-events: none;
+    }
+    #flipOverlay.hidden { display: none; }
+    .flip-card { width: 150px; height: 200px; perspective: 900px; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .flip-inner.turn { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; border-radius: 16px; padding: 12px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; border: 2px solid #f5c66b;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 227, 159, 0.25);
+    }
+    .flip-back {
+      background: radial-gradient(circle at 50% 40%, #1d3557 0%, #0d1829 70%);
+      font-family: 'Cinzel', serif; font-size: 64px; font-weight: 800; color: #ffe39f;
+    }
+    .flip-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #fff4d4 0%, #f5c66b 100%);
+      color: #2a1a05; font-family: 'Cinzel', serif; font-weight: 800; font-size: 15px; line-height: 1.25;
+    }
+    .flip-front small { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 11px; }
+    #modalContent.pop-in { animation: popIn 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
+    @keyframes popIn {
+      from { opacity: 0; transform: perspective(900px) rotateY(-70deg) scale(0.85); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ===== CONFETE DA VITÓRIA ===== */
+    #confettiCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 175; pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<div id="startGate" class="gate-stage-1" role="dialog" aria-modal="true" aria-label="Abertura da expedição Trilha do Saber">
+    <div class="gate-map-layer" aria-hidden="true"></div>
+    <canvas id="goldParticles" aria-hidden="true"></canvas>
+    <div class="gate-vignette" aria-hidden="true"></div>
+
+    <div class="gate-journal">
+      <div class="gate-compass-wrap" aria-hidden="true">
+        <div class="gate-compass-ring"></div>
+        <div class="gate-compass-inner-ring"></div>
+        <span class="gate-compass-cardinal n">N</span>
+        <span class="gate-compass-cardinal s">S</span>
+        <span class="gate-compass-cardinal l">L</span>
+        <span class="gate-compass-cardinal o">O</span>
+
+        <svg class="gate-compass-needle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6L39.5 32H24.5L32 6Z" fill="#FFE39F" stroke="#D49235" stroke-width="1.2"/>
+          <path d="M32 58L24.5 32H39.5L32 58Z" fill="#13233B" stroke="#F5C66B" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="4.5" fill="#F5C66B" stroke="#060B14" stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <div class="gate-copy">
+        <p class="gate-kicker">DIÁRIO DE BORDO · EXPEDIÇÃO</p>
+        <h1 class="gate-title">Trilha do Saber</h1>
+        <p class="gate-subtitle">A agulha aponta o norte. Cada resposta traça um novo rumo.</p>
+
+        <button type="button" id="gateEnterBtn" class="gate-seal-btn" aria-label="Iniciar Expedição"><img class="gate-seal-img" src="img/08941b8f.webp" alt="Iniciar Expedição" draggable="false" /></button>
+      </div>
+    </div>
+
+    <button type="button" id="gateSkipBtn" class="gate-skip-btn">Pular abertura</button>
+  </div>
+
+  
+
+<!-- 1. LOBBY -->
+<section id="lobbyScreen" class="lobby-screen hidden">
+  <div class="hero-brand">
+    <div class="compass-emblem-wrap">
+      <img src="img/a6983031.webp" alt="Bússola Trilha do Saber">
+    </div>
+    <div>
+      <h1>TRILHA DO SABER</h1>
+      <p>✦ Conhecimento • Estratégia • Diversão ✦</p>
+    </div>
+  </div>
+
+  <div class="lobby-grid">
+    <div class="lobby-panel">
+      <div class="lobby-header-row">
+        
+        <div class="count-pill">
+          <span>👥 Número de Jogadores:</span>
+          <select id="playerCount" onchange="renderLobbyCards()">
+            <option value="2" selected>2 Jogadores</option>
+            <option value="3">3 Jogadores</option>
+            <option value="4">4 Jogadores</option>
+            <option value="5">5 Jogadores</option>
+            <option value="6">6 Jogadores</option>
+            <option value="7">7 Jogadores</option>
+            <option value="8">8 Jogadores</option>
+          </select>
+        </div>
+      </div>
+      <div id="lobbyPlayerCards" class="player-cards-grid"></div>
+      <div class="saved-profiles-bar">
+        <span>💡 Clique no <b>avatar</b> para trocar o explorador ou no <b>círculo colorido</b> para mudar a cor do peão.</span>
+        <span>🏆 Perfis salvos automaticamente neste navegador</span>
+      </div>
+    </div>
+
+    <div class="lobby-panel" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div class="mode-box">
+          <div class="eyebrow">MODO DE JOGO</div>
+          <select id="gameMode" onchange="updateModeDescription()">
+            <option value="56" selected>Clássico (56 Casas)</option>
+            <option value="32">Expedição Rápida (32 Casas)</option>
+          </select>
+          <div id="modeDesc" class="sub" style="margin-top:8px;">Jornada completa pelos 4 biomas até o Templo Dourado na Casa 56.</div>
+        </div>
+        <div class="mode-box">
+          <div class="eyebrow">DIFICULDADE & AVANÇO</div>
+          <div style="font-size:13px;margin-top:6px;color:#e8dec8;">
+            🟢 <b>Fácil:</b> 10 pts • avança 1 casa<br>
+            🟡 <b>Médio:</b> 20 pts • avança 2 casas<br>
+            🔴 <b>Difícil:</b> 30 pts • avança 3 casas
+          </div>
+        </div>
+      </div>
+      <div class="rules-preview-card" onclick="showRules()">
+        <div class="eyebrow">REGRAS RÁPIDAS</div>
+        <img class="rules-illustration" src="img/3807a13c.webp" alt="Cartas, Peões e Moedas">
+        <div class="sub" style="color:var(--gold-light);font-weight:700;">📜 Clique para ler o guia completo da expedição</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lobby-cta-row">
+    <button class="btn-start-hero" onclick="startGame()">INICIAR PARTIDA ➜</button>
+    <button class="secondary" onclick="openSettingsModal()">⚙️ CONFIGURAÇÕES</button>
+  </div>
+</section>
+
+<!-- 2. GAMEPLAY -->
+<div id="gameScreen" class="hidden">
+  <header class="game-header">
+    <div class="header-brand">
+      <div class="header-compass-mini">
+        <img src="img/a6983031.webp" alt="Bússola">
+      </div>
+      <strong>TRILHA DO SABER</strong>
+      <button class="secondary" style="padding:6px 10px;min-height:0;" id="musicFab" onclick="toggleMusicPanel()" aria-label="Ajustar música de fundo" title="Ajustar música de fundo">🎵</button>
+      <button class="secondary" style="padding:6px 10px;min-height:0;" onclick="toggleSound()" id="soundToggleBtn">🔊</button>
+    </div>
+    <div class="turn-pill">
+      <span class="turn-pill-round" id="headerRound">RODADA 1</span>
+      <div class="turn-pill-player" id="headerPlayerInfo"></div>
+    </div>
+    
+  </header>
+
+  <main class="game-main">
+    <section class="map-stage">
+      <div class="parchment-frame">
+        <div class="map-viewport">
+          <svg id="adventureMap" class="map-svg" viewBox="0 0 1024 584" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#08101c" flood-opacity="0.78"/>
+              </filter>
+            </defs>
+
+            <!-- Tabuleiro Ilustrado Integrado -->
+            <image id="mapImg56" href="img/b750cb15.webp" x="0" y="0" width="1024" height="584" preserveAspectRatio="none"/>
+            <image id="mapImg32" href="img/cce83dfd.webp" x="0" y="0" width="1024" height="584" preserveAspectRatio="none" style="display:none"/>
+
+            <g id="pathTrailLayer"></g>
+            <g id="tilesLayer"></g>
+            <g id="pawnsLayer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="board-controls-bar">
+        <button id="playBtn" onclick="openTurn()">JOGAR</button>
+        <button class="amber-btn" id="useCardShortcutBtn" onclick="openHandModal()">★ USAR CARTA</button>
+        <button class="parchment-btn" onclick="showRules()">📜 REGRA RÁPIDA</button>
+        <button class="secondary" style="min-width:auto;padding:13px 14px;" onclick="confirmRestart()">↺ Voltar ao Lobby</button>
+      </div>
+    </section>
+
+    <aside class="game-sidebar">
+      <section class="side-card">
+        <h3 class="side-card-title">
+          <span>PARTICIPANTES</span>
+          <span style="font-family:inherit;font-size:11px;color:var(--text-muted);" id="modeBadge">56 CASAS</span>
+        </h3>
+        <div id="participantsList" class="participants-list"></div>
+      </section>
+
+      <section class="side-card">
+        <h3 class="side-card-title">
+          <span>CARTAS GUARDADAS</span>
+          <span style="font-family:inherit;font-size:11px;color:var(--gold);" id="handCountBadge">0 / 5</span>
+        </h3>
+        <div id="cardsHand" class="cards-hand">
+          <span class="sub" style="grid-column:1/-1;">Nenhuma carta guardada ainda.</span>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <h3 class="side-card-title"><span>ESTATÍSTICAS</span></h3>
+        <div class="stats-rows">
+          <div class="stat-line"><span>🕒 Rodada</span><strong id="statRound">1</strong></div>
+          <div class="stat-line"><span>🃏 Cartas Guardadas</span><strong id="statTotalCards">0</strong></div>
+          <div class="stat-line"><span>❓ Perguntas Respondidas</span><strong id="statQuestions">0</strong></div>
+          <div class="stat-line"><span>🏁 Casas Restantes (vez)</span><strong id="statRemaining">55</strong></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop"><div id="modalContent" class="modal-box"></div></div>
+<div id="toastBanner" class="toast-banner hidden"></div>
+
+<script>
+let soundEnabled = true;
+let audioCtx = null;
+
+function playTone(freq, type = 'sine', duration = 0.14, delay = 0, vol = 0.08) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+
+function sfxClick() { playTone(520, 'triangle', 0.08, 0, 0.06); }
+function sfxStep() { playTone(380, 'sine', 0.09, 0, 0.06); }
+function sfxCorrect() { playTone(523.25, 'triangle', 0.16, 0, 0.09); playTone(659.25, 'triangle', 0.16, 0.1, 0.09); playTone(783.99, 'triangle', 0.28, 0.2, 0.1); }
+function sfxWrong() { playTone(230, 'sawtooth', 0.22, 0, 0.07); playTone(185, 'sawtooth', 0.28, 0.15, 0.07); }
+function sfxCard() { playTone(440, 'sine', 0.12, 0, 0.07); playTone(660, 'sine', 0.18, 0.08, 0.08); }
+function sfxWin() {
+  // fanfarra de vitória: arpejo ascendente + acorde final com brilho
+  const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5];
+  melody.forEach((f, i) => playTone(f, 'triangle', 0.32, i * 0.13, 0.12));
+  const chord = 0.13 * melody.length + 0.1;
+  [523.25, 659.25, 783.99, 1046.5].forEach(f => playTone(f, 'sine', 1.6, chord, 0.09));
+  [130.81, 196.0].forEach(f => playTone(f, 'triangle', 1.4, chord, 0.12));
+  // "tchan" de percussão: ruído curto em duas batidas
+  [0, 0.42].forEach(d => playTone(180, 'square', 0.12, chord + d, 0.05));
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundToggleBtn');
+  if (btn) btn.textContent = soundEnabled ? '🔊' : '🔇';
+  if (soundEnabled) sfxClick();
+  toast(soundEnabled ? 'Efeitos sonoros ativados' : 'Efeitos sonoros silenciados');
+}
+
+const PLAYER_COLORS = [
+  { hex: '#4da3ff', glow: 'rgba(77, 163, 255, 0.45)', name: 'Azul Safira' },
+  { hex: '#ff6b9d', glow: 'rgba(255, 107, 157, 0.45)', name: 'Rosa Rubi' },
+  { hex: '#4cd98b', glow: 'rgba(76, 217, 139, 0.45)', name: 'Verde Esmeralda' },
+  { hex: '#f5c66b', glow: 'rgba(245, 198, 107, 0.45)', name: 'Ouro Solar' },
+  { hex: '#b388ff', glow: 'rgba(179, 136, 255, 0.45)', name: 'Violeta Místico' },
+  { hex: '#ff9654', glow: 'rgba(255, 150, 84, 0.45)', name: 'Âmbar Cobre' },
+  { hex: '#4dd0e1', glow: 'rgba(77, 208, 225, 0.45)', name: 'Turquesa' },
+  { hex: '#dce775', glow: 'rgba(220, 231, 117, 0.45)', name: 'Lima' }
+];
+
+const EXPLORER_AVATARS = [
+  { id: 'explorer', label: 'Explorador', img: 'img/11717a80.webp' },
+  { id: 'scientist', label: 'Cientista', img: 'img/ea6b9179.webp' },
+  { id: 'artist', label: 'Artista', img: 'img/5a7993c3.webp' },
+  { id: 'astronaut', label: 'Astronauta', img: 'img/7c227042.webp' }
+];
+
+function renderAvatarMedia(avatarIdx) {
+  const av = EXPLORER_AVATARS[avatarIdx] || EXPLORER_AVATARS[0];
+  return `<img src="${av.img}" alt="${av.label}">`;
+}
+
+const DEFAULT_NAMES = ['Pedro', 'Mariana', 'Lucas', 'Sofia', 'Rafael', 'Camila', 'Gabriel', 'Helena'];
+
+const CATEGORIES = [
+  'História e acontecimentos mundiais',
+  'Geografia e países',
+  'Ciências e natureza',
+  'Matemática e raciocínio lógico',
+  'Esportes',
+  'Filmes, séries e música',
+  'Cultura brasileira',
+  'Curiosidades e conhecimentos gerais',
+  'Tecnologia e invenções',
+  'Artes e literatura'
+];
+
+const QUESTION_BANK = [
+  ['História e acontecimentos mundiais','Fácil','Qual civilização construiu as pirâmides de Gizé?',['Egípcia','Romana','Grega','Persa'],0],
+  ['História e acontecimentos mundiais','Fácil','Qual muro ficou famoso por dividir uma cidade alemã durante a Guerra Fria?',['Muro de Berlim','Muralha da China','Muro de Roma','Muro de Paris'],0],
+  ['História e acontecimentos mundiais','Médio','Em que ano terminou a Segunda Guerra Mundial?',['1939','1942','1945','1950'],2],
+  ['História e acontecimentos mundiais','Difícil','Qual tratado encerrou oficialmente a Primeira Guerra Mundial com a Alemanha?',['Tratado de Tordesilhas','Tratado de Versalhes','Tratado de Paris','Tratado de Utrecht'],1],
+  ['Geografia e países','Fácil','Qual é a capital do Japão?',['Seul','Tóquio','Pequim','Bangkok'],1],
+  ['Geografia e países','Fácil','Em qual continente fica o Egito?',['Ásia','África','Europa','Oceania'],1],
+  ['Geografia e países','Médio','Qual é o maior oceano da Terra?',['Atlântico','Índico','Pacífico','Ártico'],2],
+  ['Geografia e países','Difícil','Qual país é atravessado pela Linha do Equador e tem Quito como capital?',['Peru','Colômbia','Equador','Bolívia'],2],
+  ['Ciências e natureza','Fácil','Qual planeta é conhecido como planeta vermelho?',['Vênus','Marte','Júpiter','Mercúrio'],1],
+  ['Ciências e natureza','Médio','Qual órgão bombeia o sangue pelo corpo humano?',['Pulmão','Fígado','Coração','Rim'],2],
+  ['Ciências e natureza','Médio','Qual gás as plantas absorvem principalmente durante a fotossíntese?',['Oxigênio','Nitrogênio','Gás carbônico','Hidrogênio'],2],
+  ['Ciências e natureza','Difícil','Qual é a unidade básica estrutural e funcional dos seres vivos?',['Átomo','Célula','Tecido','Molécula'],1],
+  ['Matemática e raciocínio lógico','Fácil','Quanto é 9 × 7?',['56','63','72','67'],1],
+  ['Matemática e raciocínio lógico','Fácil','Qual número completa a sequência: 2, 4, 6, 8...?',['9','10','11','12'],1],
+  ['Matemática e raciocínio lógico','Médio','Qual é o resultado de 144 dividido por 12?',['10','11','12','14'],2],
+  ['Matemática e raciocínio lógico','Difícil','Se todos os ZOR são MIP e nenhum MIP é LUN, um ZOR pode ser LUN?',['Sim','Não','Às vezes','Não é possível saber'],1],
+  ['Esportes','Fácil','Quantos jogadores de cada time iniciam uma partida de futebol?',['9','10','11','12'],2],
+  ['Esportes','Médio','Em qual esporte se disputa o tradicional torneio de Wimbledon?',['Golfe','Tênis','Críquete','Rugby'],1],
+  ['Esportes','Médio','Quantos pontos vale um arremesso convertido de fora da linha de três no basquete?',['1','2','3','4'],2],
+  ['Esportes','Difícil','Em qual país surgiu a arte marcial judô?',['China','Coreia do Sul','Japão','Tailândia'],2],
+  ['Filmes, séries e música','Fácil','Qual instrumento musical tem teclas pretas e brancas?',['Violino','Piano','Flauta','Bateria'],1],
+  ['Filmes, séries e música','Fácil','Qual destes é um instrumento de cordas?',['Pandeiro','Flauta','Violão','Trompete'],2],
+  ['Filmes, séries e música','Médio','Qual saga apresenta o personagem Frodo Bolseiro?',['Harry Potter','O Senhor dos Anéis','Star Wars','As Crônicas de Nárnia'],1],
+  ['Cultura brasileira','Fácil','Qual festa popular brasileira é famosa pelos desfiles de escolas de samba?',['Festa Junina','Carnaval','Círio','Oktoberfest'],1],
+  ['Cultura brasileira','Médio','Qual é o maior bioma brasileiro em extensão territorial?',['Cerrado','Caatinga','Amazônia','Pantanal'],2],
+  ['Cultura brasileira','Médio','Qual escritor brasileiro criou o Sítio do Picapau Amarelo?',['Machado de Assis','Monteiro Lobato','José de Alencar','Carlos Drummond'],1],
+  ['Cultura brasileira','Difícil','Em qual estado brasileiro fica o Parque Nacional dos Lençóis Maranhenses?',['Piauí','Ceará','Maranhão','Pará'],2],
+  ['Curiosidades e conhecimentos gerais','Fácil','Quantos lados tem um hexágono?',['5','6','7','8'],1],
+  ['Curiosidades e conhecimentos gerais','Fácil','Quantos minutos há em duas horas?',['100','110','120','180'],2],
+  ['Curiosidades e conhecimentos gerais','Médio','Qual é o único metal líquido à temperatura ambiente?',['Ferro','Mercúrio','Alumínio','Cobre'],1],
+  ['Tecnologia e invenções','Fácil','Qual dispositivo é usado para mover o cursor na tela de um computador?',['Scanner','Mouse','Roteador','Microfone'],1],
+  ['Tecnologia e invenções','Médio','O que significa a sigla WWW na internet?',['World Wide Web','Web World Wire','Wide Web Window','World Web Work'],0],
+  ['Tecnologia e invenções','Difícil','Qual linguagem é usada para estruturar o conteúdo das páginas da web?',['HTML','SQL','Python','C++'],0],
+  ['Artes e literatura','Fácil','Quem pintou a famosa obra Mona Lisa?',['Van Gogh','Michelangelo','Leonardo da Vinci','Picasso'],2],
+  ['Artes e literatura','Fácil','Qual material é tradicionalmente usado para esculpir estátuas clássicas?',['Papelão','Mármore','Borracha','Algodão'],1],
+  ['Artes e literatura','Médio','Quem escreveu o clássico romance brasileiro "Dom Casmurro"?',['Machado de Assis','Jorge Amado','Clarice Lispector','Graciliano Ramos'],0]
+];
+
+let lobbySlots = Array.from({ length: 8 }, (_, i) => ({
+  name: DEFAULT_NAMES[i] || `Jogador ${i + 1}`,
+  avatarIdx: i % EXPLORER_AVATARS.length,
+  colorIdx: i % PLAYER_COLORS.length
+}));
+
+let players = [];
+let totalTiles = 56;
+let turn = 0;
+let round = 1;
+let qcount = 0;
+let usedQuestions = new Set();
+let timerInterval = null;
+let activeQuestion = null;
+let tipUsed = false;
+let duelState = null;
+let cardSequence = 0;
+let timeBonusSetting = 0;
+
+try {
+  const saved = JSON.parse(localStorage.getItem('trilha_saber_lobby_v4'));
+  if (Array.isArray(saved)) {
+    saved.forEach((s, i) => {
+      if (lobbySlots[i]) {
+        if (s.name) lobbySlots[i].name = s.name;
+        if (typeof s.avatarIdx === 'number') lobbySlots[i].avatarIdx = s.avatarIdx % EXPLORER_AVATARS.length;
+        if (typeof s.colorIdx === 'number') lobbySlots[i].colorIdx = s.colorIdx % PLAYER_COLORS.length;
+      }
+    });
+  }
+} catch (e) {}
+
+function saveLobbyProfiles() {
+  try { localStorage.setItem('trilha_saber_lobby_v4', JSON.stringify(lobbySlots)); } catch (e) {}
+}
+
+function renderLobbyCards() {
+  const count = Number(document.getElementById('playerCount').value);
+  const container = document.getElementById('lobbyPlayerCards');
+  container.innerHTML = Array.from({ length: count }, (_, i) => {
+    const slot = lobbySlots[i];
+    const color = PLAYER_COLORS[slot.colorIdx];
+    return `
+      <div class="lobby-player-card" style="--p-color:${color.hex};--p-glow:${color.glow};">
+        <div class="avatar-ring" onclick="cycleAvatar(${i})">
+          ${renderAvatarMedia(slot.avatarIdx)}
+          <span class="avatar-swap-hint">Trocar</span>
+        </div>
+        <div class="player-slot-title">Player ${i + 1}</div>
+        <input type="text" maxlength="16" value="${esc(slot.name)}" placeholder="Jogador ${i + 1}" oninput="updateSlotName(${i}, this.value)"/>
+        <div class="card-footer-status">
+          <span class="ready-badge"><span class="color-dot" onclick="cycleColor(${i})"></span>Pronto</span>
+          <svg width="16" height="22" viewBox="0 0 20 28" fill="none" onclick="cycleColor(${i})" style="cursor:pointer">
+            <path d="M4 25 C4 16, 16 16, 16 25 Z" fill="${color.hex}" stroke="#fff" stroke-width="1.4"/>
+            <circle cx="10" cy="10" r="5" fill="${color.hex}" stroke="#fff" stroke-width="1.4"/>
+          </svg>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateSlotName(idx, val) { lobbySlots[idx].name = val; saveLobbyProfiles(); }
+function cycleAvatar(idx) { sfxClick(); lobbySlots[idx].avatarIdx = (lobbySlots[idx].avatarIdx + 1) % EXPLORER_AVATARS.length; saveLobbyProfiles(); renderLobbyCards(); }
+function cycleColor(idx) { sfxClick(); lobbySlots[idx].colorIdx = (lobbySlots[idx].colorIdx + 1) % PLAYER_COLORS.length; saveLobbyProfiles(); renderLobbyCards(); }
+
+function updateModeDescription() {
+  const tiles = Number(document.getElementById('gameMode').value);
+  document.getElementById('modeDesc').textContent = tiles === 56
+    ? 'Jornada completa pelos 4 biomas até o Templo Dourado na Casa 56.'
+    : 'Partida ágil de 32 casas ideal para rodadas rápidas entre amigos.';
+}
+
+function openSettingsModal() {
+  sfxClick();
+  modal(`
+    <div class="eyebrow">Ajustes da Expedição</div>
+    <h2>⚙️ Configurações da Partida</h2>
+    <label class="sub">Efeitos Sonoros
+      <select id="cfgSound">
+        <option value="on" ${soundEnabled ? 'selected' : ''}>Ativados</option>
+        <option value="off" ${!soundEnabled ? 'selected' : ''}>Silenciados</option>
+      </select>
+    </label>
+    <label class="sub">Tempo para responder
+      <select id="cfgTimer">
+        <option value="0" ${timeBonusSetting === 0 ? 'selected' : ''}>Padrão (15s / 20s / 25s)</option>
+        <option value="5" ${timeBonusSetting === 5 ? 'selected' : ''}>Estendido (+5s)</option>
+        <option value="-5" ${timeBonusSetting === -5 ? 'selected' : ''}>Relâmpago (-5s)</option>
+      </select>
+    </label>
+    <div class="modal-actions">
+      <button onclick="saveSettings()">Salvar</button>
+      <button class="secondary" onclick="closeModal()">Fechar</button>
+    </div>
+  `);
+}
+
+function saveSettings() {
+  soundEnabled = document.getElementById('cfgSound').value === 'on';
+  timeBonusSetting = Number(document.getElementById('cfgTimer').value);
+  document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+  sfxClick();
+  closeModal();
+  toast('Configurações aplicadas!');
+}
+
+/* Coordenadas exatas das 56 casas sobre a ilustração 1024x584 */
+const PATH_56_COORDS = [
+  [162, 468], [202, 464], [244, 480], [285, 492], [326, 476], [358, 444], [372, 405], [362, 368],
+  [335, 342], [295, 345], [255, 355], [214, 364], [174, 366], [134, 360], [98, 342],  [82, 304],
+  [92, 265],  [120, 236], [140, 200], [116, 168], [105, 132], [126, 102], [166, 98],  [210, 96],
+  [254, 98],  [298, 108], [340, 122], [384, 126], [428, 114], [468, 92],  [512, 78],  [556, 74],
+  [600, 82],  [640, 106], [662, 146], [662, 192], [646, 232], [608, 252], [566, 256], [524, 240],
+  [485, 215], [442, 196], [398, 198], [364, 224], [358, 264], [386, 294], [426, 314], [462, 342],
+  [474, 382], [448, 418], [436, 456], [444, 496], [478, 520], [524, 514], [566, 488], [795, 166]
+];
+
+const SPECIAL_MAP_56 = {
+  6: 'special', 11: 'free', 15: 'challenge', 20: 'move', 25: 'duel',
+  30: 'special', 35: 'surprise', 40: 'free', 45: 'challenge', 49: 'move', 53: 'duel'
+};
+
+const SPECIAL_MAP_32 = {
+  5: 'special', 9: 'free', 13: 'challenge', 17: 'move', 21: 'duel', 25: 'surprise', 29: 'duel'
+};
+
+/* Coordenadas das 32 casas sobre a ilustração do mapa de 32 casas (1024x584) */
+const PATH_32_COORDS = [[175, 452], [267, 467], [355, 454], [355, 373], [265, 359], [173, 375], [99, 328], [159, 261], [121, 197], [173, 127], [265, 112], [355, 140], [448, 143], [530, 97], [622, 101], [666, 175], [609, 241], [517, 238], [429, 206], [360, 256], [432, 306], [471, 379], [450, 464], [531, 499], [619, 469], [712, 473], [805, 488], [881, 439], [885, 349], [801, 308], [740, 246], [794, 175]];
+
+function getActiveCoords() {
+  return totalTiles === 56 ? PATH_56_COORDS : PATH_32_COORDS;
+}
+
+function syncBoardImage() {
+  const i56 = document.getElementById('mapImg56');
+  const i32 = document.getElementById('mapImg32');
+  if (i56) i56.style.display = totalTiles === 56 ? '' : 'none';
+  if (i32) i32.style.display = totalTiles === 32 ? '' : 'none';
+}
+
+function getSpecialMap() {
+  return totalTiles === 56 ? SPECIAL_MAP_56 : SPECIAL_MAP_32;
+}
+
+function startGame() {
+  sfxClick();
+  const count = Number(document.getElementById('playerCount').value);
+  totalTiles = Number(document.getElementById('gameMode').value);
+  const seenNames = new Set();
+
+  players = Array.from({ length: count }, (_, i) => {
+    const slot = lobbySlots[i];
+    let cleanName = (slot.name || '').trim() || `Jogador ${i + 1}`;
+    if (seenNames.has(cleanName.toLowerCase())) cleanName = `${cleanName} ${i + 1}`;
+    seenNames.add(cleanName.toLowerCase());
+    const colorObj = PLAYER_COLORS[slot.colorIdx];
+    return {
+      name: cleanName,
+      avatarIdx: slot.avatarIdx,
+      color: colorObj.hex,
+      pos: 1,
+      score: 0,
+      correct: 0,
+      wrong: 0,
+      cards: [],
+      protection: false
+    };
+  });
+
+  usedQuestions = new Set();
+  qcount = 0;
+  round = 1;
+  duelState = null;
+  activeQuestion = null;
+  turn = Math.floor(Math.random() * players.length);
+
+  document.getElementById('modeBadge').textContent = `${totalTiles} CASAS`;
+  document.getElementById('lobbyScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.remove('hidden');
+
+  renderAll();
+  toast(`Partida iniciada! ${players[turn].name} começa.`);
+}
+
+function renderIllustratedBoard() {
+  syncBoardImage();
+  const coords = getActiveCoords();
+  const specMap = getSpecialMap();
+  const trailLayer = document.getElementById('pathTrailLayer');
+  const tilesLayer = document.getElementById('tilesLayer');
+  const pawnsLayer = document.getElementById('pawnsLayer');
+
+  let pathD = coords.map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${pt[0]} ${pt[1]}`).join(' ');
+  trailLayer.innerHTML = `<path d="${pathD}" fill="none" stroke="#ffe5a3" stroke-width="2.5" stroke-dasharray="5 7" opacity="0.32"/>`;
+
+  const currentPos = players[turn] ? players[turn].pos : 1;
+  tilesLayer.innerHTML = coords.map((pt, idx) => {
+    const num = idx + 1;
+    const isFinish = num === totalTiles;
+    const type = isFinish ? 'finish' : (specMap[num] || 'question');
+    const isActiveTile = num === currentPos;
+    const r = isFinish ? 22 : 17;
+
+    return `
+      <g class="tile-hotspot" transform="translate(${pt[0]}, ${pt[1]})" onclick="inspectTile(${num}, '${type}')">
+        ${isActiveTile ? `<circle class="tile-active-ring" r="${r + 6}" fill="none" stroke="#ffe699" stroke-width="3.2"/>` : ''}
+        <circle r="${r}" fill="transparent" stroke="transparent" stroke-width="2"/>
+      </g>
+    `;
+  }).join('');
+
+  const groupedByPos = {};
+  players.forEach((p, idx) => {
+    if (!groupedByPos[p.pos]) groupedByPos[p.pos] = [];
+    groupedByPos[p.pos].push({ p, idx });
+  });
+
+  let pawnsHTML = '';
+  Object.entries(groupedByPos).forEach(([posStr, group]) => {
+    const pos = Math.min(totalTiles, Math.max(1, Number(posStr)));
+    const basePt = coords[pos - 1];
+    group.forEach(({ p, idx }, subIdx) => {
+      const angle = (subIdx / group.length) * Math.PI * 2;
+      const offsetR = group.length > 1 ? 11 : 0;
+      const ox = basePt[0] + Math.cos(angle) * offsetR;
+      const oy = basePt[1] + Math.sin(angle) * offsetR - 14;
+      const isCurrent = idx === turn;
+
+      pawnsHTML += `
+        <g class="pawn-group" transform="translate(${ox}, ${oy})">
+          <g class="${isCurrent ? 'pawn-bob' : ''}" filter="url(#dropShadow)">
+            ${isCurrent ? `<ellipse cx="0" cy="15" rx="14" ry="5.5" fill="#ffe48f" opacity="0.8"/>` : ''}
+            <path d="M -10 14 C -10 1, 10 1, 10 14 Z" fill="${p.color}" stroke="#ffffff" stroke-width="2"/>
+            <ellipse cx="0" cy="2" rx="6" ry="2.2" fill="#ffffff" opacity="0.8"/>
+            <circle cx="0" cy="-5" r="6.5" fill="${p.color}" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="-2" cy="-7" r="1.8" fill="#ffffff" opacity="0.75"/>
+          </g>
+        </g>
+      `;
+    });
+  });
+
+  pawnsLayer.innerHTML = pawnsHTML;
+}
+
+function inspectTile(num, type) {
+  const labels = {
+    question: 'Casa de Conhecimento: responda uma pergunta para avançar.',
+    special: 'Casa da Sorte 🍀: ativa uma surpresa especial!',
+    surprise: 'Baú Surpresa 🎁: sorteia cartas, pontos ou movimento.',
+    challenge: 'Desafio Relâmpago ⚡: prova rápida valendo +15 pontos.',
+    duel: 'Arena de Duelo ⚔️: enfrente um adversário na mesma pergunta!',
+    move: 'Atalho ou Vento Contrário ↗: avanço ou recuo aleatório.',
+    free: 'Casa de Descanso ☆: pausa tranquila na trilha.',
+    finish: `Templo da Chegada 🏆: alcance a Casa ${totalTiles} para vencer!`
+  };
+  toast(`Casa ${num} — ${labels[type] || ''}`);
+}
+
+function renderAll() {
+  renderIllustratedBoard();
+  const activePlayer = players[turn];
+
+  document.getElementById('headerRound').textContent = `RODADA ${round}`;
+  document.getElementById('headerPlayerInfo').innerHTML = `
+    <span class="mini-avatar-dot" style="border-color:${activePlayer.color}">${renderAvatarMedia(activePlayer.avatarIdx)}</span>
+    <span>Vez de <b style="color:${activePlayer.color}">${esc(activePlayer.name)}</b> (Player ${turn + 1}) • Casa ${activePlayer.pos}</span>
+  `;
+
+  document.getElementById('participantsList').innerHTML = players.map((p, i) => `
+    <div class="participant-row ${i === turn ? 'is-turn' : ''}">
+      <div class="p-avatar-sm" style="--p-color:${p.color}">${renderAvatarMedia(p.avatarIdx)}</div>
+      <div class="p-meta">
+        <strong>${esc(p.name)} ${p.protection ? '🛡️' : ''}</strong>
+        <span>${p.score} pts</span>
+      </div>
+      <div class="p-house-tag">Casa ${p.pos}</div>
+    </div>
+  `).join('');
+
+  const hand = activePlayer.cards;
+  document.getElementById('handCountBadge').textContent = `${hand.length} / 5`;
+  document.getElementById('cardsHand').innerHTML = hand.length
+    ? hand.map(c => `
+        <div class="tactical-card card-theme-${c.name}" onclick="useCard('${c.id}')">
+          <span class="c-icon">${c.icon}</span>
+          <span class="c-title">${c.name}</span>
+          <span class="c-use">Usar</span>
+        </div>
+      `).join('')
+    : '<span class="sub" style="grid-column:1/-1;">Nenhuma carta guardada ainda.</span>';
+
+  document.getElementById('statRound').textContent = round;
+  document.getElementById('statTotalCards').textContent = players.reduce((acc, p) => acc + p.cards.length, 0);
+  document.getElementById('statQuestions').textContent = qcount;
+  document.getElementById('statRemaining').textContent = Math.max(0, totalTiles - activePlayer.pos);
+
+  const someoneWon = players.some(p => p.pos >= totalTiles);
+  document.getElementById('playBtn').disabled = someoneWon;
+  document.getElementById('useCardShortcutBtn').disabled = someoneWon || hand.length === 0;
+}
+
+function openTurn() {
+  sfxClick();
+  const p = players[turn];
+  const nextTile = Math.min(totalTiles, p.pos + 1);
+  const kind = getSpecialMap()[nextTile];
+  if (kind && kind !== 'question') { triggerSpecialTile(kind, nextTile); return; }
+  flipReveal('🧭', 'Escolha<br>Categoria', () => showCategoryBox(p));
+}
+
+function showCategoryBox(p) {
+  modal(`
+    <div class="eyebrow">Vez de ${esc(p.name)} • Casa ${p.pos}</div>
+    <h2>🧭 Escolha sua Categoria</h2>
+    <select id="categorySelect">
+      <option value="__random__">🎲 Categoria Aleatória</option>
+      ${CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+    </select>
+    <div class="modal-actions">
+      <button onclick="drawQuestion()">Sortear Pergunta</button>
+      <button class="secondary" onclick="closeModal()">Voltar ao Mapa</button>
+    </div>
+  `);
+}
+
+function drawQuestion() {
+  sfxClick();
+  const selectedCat = document.getElementById('categorySelect').value;
+  const candidates = QUESTION_BANK.map((q, idx) => ({ data: q, id: idx }))
+    .filter(item => !usedQuestions.has(item.id) && (selectedCat === '__random__' || item.data[0] === selectedCat));
+
+  if (!candidates.length) {
+    modal(`<h2>Categoria Esgotada</h2><p>Escolha <b>Categoria Aleatória</b> para continuar.</p><button onclick="openTurn()">Voltar</button>`);
+    return;
+  }
+
+  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  usedQuestions.add(chosen.id);
+  activeQuestion = chosen.data;
+  tipUsed = false;
+  closeModal();
+  presentQuestion(chosen.data);
+}
+
+function presentQuestion(q) {
+  flipReveal('📜', 'Desafio de<br>Conhecimento', () => showQuestionBox(q));
+}
+
+function showQuestionBox(q) {
+  const diff = q[1];
+  const totalSeconds = Math.max(8, (diff === 'Fácil' ? 15 : diff === 'Médio' ? 20 : 25) + timeBonusSetting);
+  let remaining = totalSeconds;
+
+  modal(`
+    <div class="eyebrow">${esc(q[0])} • ${diff}</div>
+    <h2>📜 Desafio de Conhecimento</h2>
+    <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+    <div class="sub" id="timerText">⏱️ ${remaining}s restantes</div>
+    <div class="question-parchment">${esc(q[2])}</div>
+    <div class="answers-grid" id="answersGrid">
+      ${q[3].map((opt, idx) => `<button onclick="submitAnswer(${idx})"><b>${'ABCD'[idx]}.</b> ${esc(opt)}</button>`).join('')}
+    </div>
+    <div class="modal-actions" id="questionFooter">
+      <button class="secondary" id="tipBtn" onclick="activateTip()">💡 Usar Dica (metade dos pontos)</button>
+    </div>
+  `);
+
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    remaining--;
+    const fill = document.getElementById('timerFill');
+    const txt = document.getElementById('timerText');
+    if (fill) fill.style.width = `${Math.max(0, (remaining / totalSeconds) * 100)}%`;
+    if (txt) txt.textContent = `⏱️ ${remaining}s restantes`;
+    if (remaining <= 0) { clearInterval(timerInterval); resolveAnswer(-1); }
+  }, 1000);
+}
+
+function activateTip() {
+  if (tipUsed || !activeQuestion) return;
+  sfxClick();
+  tipUsed = true;
+  document.getElementById('tipBtn').disabled = true;
+  const wrongIndices = [0, 1, 2, 3].filter(i => i !== activeQuestion[4]);
+  const eliminateIdx = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+  const buttons = document.querySelectorAll('#answersGrid button');
+  if (buttons[eliminateIdx]) { buttons[eliminateIdx].disabled = true; buttons[eliminateIdx].style.opacity = '0.25'; }
+}
+
+function submitAnswer(choiceIdx) { clearInterval(timerInterval); resolveAnswer(choiceIdx); }
+
+function resolveAnswer(choiceIdx) {
+  const q = activeQuestion;
+  const p = players[turn];
+  const isCorrect = choiceIdx === q[4];
+  const diff = q[1];
+  let points = diff === 'Fácil' ? 10 : diff === 'Médio' ? 20 : 30;
+  const steps = diff === 'Fácil' ? 1 : diff === 'Médio' ? 2 : 3;
+  if (tipUsed) points = Math.floor(points / 2);
+
+  qcount++;
+  document.querySelectorAll('#answersGrid button').forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q[4]) btn.classList.add('correct');
+    else if (idx === choiceIdx) btn.classList.add('wrong');
+  });
+
+  if (isCorrect) {
+    sfxCorrect();
+    p.correct++;
+    p.score += points;
+    animatePawnSteps(p, steps);
+  } else {
+    sfxWrong();
+    p.wrong++;
+  }
+
+  setTimeout(() => {
+    closeModal();
+    renderAll();
+    if (p.pos >= totalTiles) { declareWinner(p); return; }
+    advanceTurn();
+  }, 2400);
+}
+
+function animatePawnSteps(player, steps) {
+  let moved = 0;
+  const stepTimer = setInterval(() => {
+    if (player.pos < totalTiles) { player.pos++; sfxStep(); renderAll(); }
+    moved++;
+    if (moved >= steps || player.pos >= totalTiles) { clearInterval(stepTimer); renderAll(); }
+  }, 280);
+}
+
+function advanceTurn() {
+  turn = (turn + 1) % players.length;
+  if (turn === 0) round++;
+  renderAll();
+  toast(`Vez de ${players[turn].name}!`);
+}
+
+function declareWinner(winner) {
+  sfxWin();
+  showVictory(winner);
+}
+
+function triggerSpecialTile(kind, tileNum) {
+  const actions = {
+    free: ['☆ Casa de Descanso', 'Pausa tranquila na trilha.', 'completeRestTile()'],
+    special: ['🍀 Casa da Sorte', 'Sorteie pontos, avanço ou carta tática!', 'triggerRandomSurprise()'],
+    surprise: ['🎁 Baú Surpresa', 'Abra o baú misterioso!', 'triggerRandomSurprise()'],
+    move: ['↗ Atalho ou Vento', 'A sorte move seu peão na trilha.', 'triggerRandomMove()'],
+    challenge: ['⚡ Desafio Relâmpago', 'Responda rápido para ganhar +15 pontos!', 'startLightningChallenge()'],
+    duel: ['⚔️ Arena de Duelo', 'Desafie outro explorador!', 'openDuelSetup()']
+  }[kind];
+
+  modal(`
+    <div class="eyebrow">Casa Especial ${tileNum}</div>
+    <h2>${actions[0]}</h2>
+    <p>${actions[1]}</p>
+    <div class="modal-actions">
+      <button onclick="${actions[2]}">Continuar</button>
+      <button class="secondary" onclick="closeModal()">Voltar</button>
+    </div>
+  `);
+}
+
+function completeRestTile() { players[turn].pos = Math.min(totalTiles, players[turn].pos + 1); closeModal(); renderAll(); advanceTurn(); }
+
+function triggerRandomSurprise() {
+  sfxCard();
+  const p = players[turn];
+  p.pos = Math.min(totalTiles - 1, p.pos + 1);
+  const roll = Math.floor(Math.random() * 4);
+  if (roll === 0) { p.score += 15; toast('🍀 +15 pontos!'); closeModal(); renderAll(); advanceTurn(); }
+  else if (roll === 1) { if (p.protection) { p.protection = false; toast('🛡️ Escudo evitou a perda!'); } else { p.score = Math.max(0, p.score - 5); toast('⚠️ -5 pontos.'); } closeModal(); renderAll(); advanceTurn(); }
+  else if (roll === 2) { p.pos = Math.min(totalTiles - 1, p.pos + 2); toast('🧭 Avançou +2 casas!'); closeModal(); renderAll(); advanceTurn(); }
+  else { renderAll(); grantRandomCard(true); }
+}
+
+function triggerRandomMove() {
+  const p = players[turn];
+  const delta = 1 + Math.floor(Math.random() * 3);
+  const forward = Math.random() > 0.35;
+  p.pos = Math.max(1, Math.min(totalTiles - 1, p.pos + (forward ? delta : -delta)));
+  closeModal();
+  renderAll();
+  toast(forward ? `↗ Avançou ${delta} casa(s)!` : `↙ Recuou ${delta} casa(s).`);
+  advanceTurn();
+}
+
+function startLightningChallenge() {
+  modal(`
+    <div class="eyebrow">Desafio Relâmpago</div>
+    <h2>🧠 Quanto é 18 + 27?</h2>
+    <input id="reasonInput" type="text" placeholder="Digite a resposta"/>
+    <button onclick="const ok = document.getElementById('reasonInput').value.trim() === '45'; if(ok){players[turn].score+=15;toast('+15 pontos!');}else{toast('Resposta esperada: 45');} closeModal(); renderAll(); advanceTurn();">Confirmar</button>
+  `);
+}
+
+function openDuelSetup() {
+  const opts = players.map((p, idx) => idx !== turn ? `<option value="${idx}">${esc(p.name)}</option>` : '').filter(Boolean).join('');
+  modal(`
+    <div class="eyebrow">Duelo</div>
+    <h2>⚔️ Escolha seu Adversário</h2>
+    <select id="duelOpponentSelect">${opts}</select>
+    <button onclick="beginDuel()">Iniciar Duelo</button>
+  `);
+}
+
+function beginDuel() {
+  const oppIdx = Number(document.getElementById('duelOpponentSelect').value);
+  const candidates = QUESTION_BANK.map((q, i) => ({ data: q, id: i })).filter(x => !usedQuestions.has(x.id));
+  if (!candidates.length) { closeModal(); advanceTurn(); return; }
+  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  usedQuestions.add(chosen.id);
+  duelState = { challenger: turn, opponent: oppIdx, q: chosen.data, answers: {}, firstCorrect: null };
+  renderDuelTurn(turn);
+}
+
+function renderDuelTurn(playerIdx) {
+  const d = duelState;
+  modal(`
+    <div class="eyebrow">Duelo</div>
+    <h2>⚔️ Vez de ${esc(players[playerIdx].name)}</h2>
+    <div class="question-parchment">${esc(d.q[2])}</div>
+    <div class="answers-grid">
+      ${d.q[3].map((opt, idx) => `<button onclick="submitDuelChoice(${playerIdx}, ${idx})"><b>${'ABCD'[idx]}.</b> ${esc(opt)}</button>`).join('')}
+    </div>
+  `);
+}
+
+function submitDuelChoice(playerIdx, choiceIdx) {
+  const d = duelState;
+  const ok = choiceIdx === d.q[4];
+  d.answers[playerIdx] = ok;
+  if (ok && d.firstCorrect === null) d.firstCorrect = playerIdx;
+  const other = playerIdx === d.challenger ? d.opponent : d.challenger;
+  if (d.answers[other] === undefined) { renderDuelTurn(other); return; }
+  qcount++;
+  if (d.firstCorrect !== null) {
+    players[d.firstCorrect].score += 20;
+    animatePawnSteps(players[d.firstCorrect], 2);
+    toast(`${players[d.firstCorrect].name} venceu o duelo!`);
+  } else {
+    toast('Nenhum duelista acertou.');
+  }
+  duelState = null;
+  closeModal();
+  renderAll();
+  advanceTurn();
+}
+
+const CARD_CATALOG = {
+  'Bônus': { icon: '⭐', desc: 'Receba +10 pontos imediatamente.' },
+  'Proteção': { icon: '🛡️', desc: 'Bloqueia a próxima perda de pontos.' },
+  'Risco': { icon: '🎲', desc: '+10 pts garantidos ou arrisque +30 / -10 pts.' },
+  'Conhecimento': { icon: '🧠', desc: 'Responda uma pergunta extra.' }
+};
+
+function grantRandomCard(advanceAfter = false) {
+  const p = players[turn];
+  const keys = Object.keys(CARD_CATALOG);
+  const name = keys[Math.floor(Math.random() * keys.length)];
+  const info = CARD_CATALOG[name];
+  if (p.cards.length >= 5) p.cards.shift();
+  p.cards.push({ id: ++cardSequence, name, icon: info.icon, description: info.desc });
+  renderAll();
+  modal(`<h2>${info.icon} Carta ${name}</h2><p>${info.desc}</p><button onclick="closeModal(); renderAll(); ${advanceAfter ? 'advanceTurn();' : ''}">Guardar</button>`);
+}
+
+function openHandModal() {
+  const hand = players[turn].cards;
+  if (!hand.length) { toast('Nenhuma carta guardada.'); return; }
+  modal(`
+    <h2>🃏 Suas Cartas</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
+      ${hand.map(c => `<div class="tactical-card card-theme-${c.name}" onclick="useCard('${c.id}')"><span class="c-icon">${c.icon}</span><strong>${c.name}</strong><span style="font-size:11px;">${c.description}</span></div>`).join('')}
+    </div>
+    <div class="modal-actions"><button class="secondary" onclick="closeModal()">Fechar</button></div>
+  `);
+}
+
+function useCard(cardId) {
+  const p = players[turn];
+  const idx = p.cards.findIndex(c => c.id === Number(cardId));
+  if (idx < 0) return;
+  const card = p.cards.splice(idx, 1)[0];
+  closeModal();
+  if (card.name === 'Bônus') { p.score += 10; toast('⭐ +10 pontos!'); }
+  else if (card.name === 'Proteção') { p.protection = true; toast('🛡️ Proteção ativada!'); }
+  else if (card.name === 'Risco') { p.score += Math.random() > 0.5 ? 30 : -10; p.score = Math.max(0, p.score); toast('🎲 Carta de Risco resolvida!'); }
+  else if (card.name === 'Conhecimento') { drawQuestion(); return; }
+  renderAll();
+}
+
+function showRules() {
+  modal(`
+    <div class="eyebrow">Guia da Expedição</div>
+    <h2>📜 Regras Rápidas</h2>
+    <img src="img/3807a13c.webp" alt="Cartas e Peões" style="width:100%;max-height:130px;object-fit:contain;border-radius:12px;margin:8px 0;">
+    <p>O primeiro explorador a alcançar a <b>Casa ${totalTiles}</b> vence! Fácil: +10 pts / 1 casa • Médio: +20 pts / 2 casas • Difícil: +30 pts / 3 casas.</p>
+    <button onclick="closeModal()">Entendi</button>
+  `);
+}
+
+function confirmRestart() {
+  modal(`<h2>Voltar ao Lobby?</h2><div class="modal-actions"><button onclick="returnToLobby()">Sim, voltar</button><button class="secondary" onclick="closeModal()">Continuar</button></div>`);
+}
+
+function returnToLobby() {
+  clearInterval(timerInterval);
+  closeModal();
+  hideVictory();
+  document.getElementById('gameScreen').classList.add('hidden');
+  document.getElementById('lobbyScreen').classList.remove('hidden');
+  renderLobbyCards();
+}
+
+
+/* Quadro pequeno que vira e revela a próxima caixa */
+function flipReveal(icon, label, after) {
+  const ov = document.getElementById('flipOverlay');
+  ov.innerHTML = `<div class="flip-card"><div class="flip-inner">
+      <div class="flip-face flip-back">?</div>
+      <div class="flip-face flip-front"><div style="font-size:34px;margin-bottom:6px;">${icon}</div>${label}</div>
+    </div></div>`;
+  ov.classList.remove('hidden');
+  const inner = ov.querySelector('.flip-inner');
+  requestAnimationFrame(() => requestAnimationFrame(() => inner.classList.add('turn')));
+  setTimeout(() => {
+    ov.classList.add('hidden');
+    ov.innerHTML = '';
+    after();
+    const box = document.getElementById('modalContent');
+    box.classList.remove('pop-in'); void box.offsetWidth; box.classList.add('pop-in');
+  }, 1000);
+}
+
+function modal(html) { document.getElementById('modalContent').innerHTML = html; document.getElementById('modalBackdrop').classList.add('show'); }
+function closeModal() { document.getElementById('modalBackdrop').classList.remove('show'); }
+
+let toastTimeout = null;
+function toast(msg) {
+  const el = document.getElementById('toastBanner');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => el.classList.add('hidden'), 2500);
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function showLobby() {
+  document.getElementById('lobbyScreen').classList.remove('hidden');
+}
+
+/* Ao concluir a abertura: libera a música (toque do jogador) e abre o lobby */
+function openGameLobby() {
+  startBgMusic();
+  playIntroSound();
+  showLobby();
+}
+
+renderLobbyCards();
+</script>
+
+<!-- MÚSICA DE FUNDO -->
+<audio id="bgMusic" loop preload="auto" src="audio/musica.mp3"></audio>
+<div class="music-panel hidden" id="musicPanel" role="dialog" aria-label="Volume da música">
+  <h3>🎵 Música de fundo</h3>
+  <div class="music-row">
+    <span>🔈</span>
+    <input type="range" id="musicVolume" min="0" max="100" step="1" value="30" oninput="setMusicVolume(this.value)" aria-label="Volume da música">
+    <span>🔊</span>
+    <span class="music-val" id="musicVolumeVal">30%</span>
+  </div>
+  <div class="music-actions">
+    <button class="secondary" id="musicMuteBtn" onclick="toggleMusicMute()">🔇 Silenciar</button>
+    <button class="amber-btn" onclick="toggleMusicPanel()">Fechar</button>
+  </div>
+  <div class="music-title">The Mountain — Fantasy Ambient</div>
+</div>
+
+<script>
+/* ===== Música de fundo ===== */
+const BG_MUSIC_DEFAULT_VOLUME = 0.3;
+let musicMuted = false;
+let musicStarted = false;
+function setMusicVolume(v) {
+  const vol = Math.max(0, Math.min(100, Number(v))) / 100;
+  const audio = document.getElementById('bgMusic');
+  if (audio) audio.volume = vol;
+  document.getElementById('musicVolumeVal').textContent = Math.round(vol * 100) + '%';
+  if (vol > 0 && musicMuted) toggleMusicMute(true);
+  if (vol > 0 && !musicStarted) startBgMusic();
+}
+function startBgMusic() {
+  const audio = document.getElementById('bgMusic');
+  if (!audio || musicMuted || musicStarted) return;
+  const p = audio.play();
+  if (p && p.then) p.then(() => { musicStarted = true; }).catch(() => {});
+}
+function toggleMusicMute(forceUnmute) {
+  const audio = document.getElementById('bgMusic');
+  musicMuted = forceUnmute === true ? false : !musicMuted;
+  if (audio) audio.muted = musicMuted;
+  const btn = document.getElementById('musicMuteBtn');
+  if (btn) btn.textContent = musicMuted ? '🔊 Ativar som' : '🔇 Silenciar';
+  if (!musicMuted) startBgMusic();
+}
+function toggleMusicPanel() {
+  document.getElementById('musicPanel').classList.toggle('hidden');
+}
+(function initMusic() {
+  const audio = document.getElementById('bgMusic');
+  audio.volume = BG_MUSIC_DEFAULT_VOLUME;
+  document.getElementById('musicVolume').value = Math.round(BG_MUSIC_DEFAULT_VOLUME * 100);
+  document.getElementById('musicVolumeVal').textContent = Math.round(BG_MUSIC_DEFAULT_VOLUME * 100) + '%';
+  // navegadores bloqueiam áudio sem interação: começa no primeiro clique/toque
+  audio.addEventListener('canplay', startBgMusic);
+  const unlock = () => {
+    startBgMusic();
+    if (musicStarted) {
+      ['pointerdown','touchend','click','keydown'].forEach(ev => document.removeEventListener(ev, unlock, true));
+    }
+  };
+  ['pointerdown','touchend','click','keydown'].forEach(ev => document.addEventListener(ev, unlock, true));
+})();
+
+/* ===== Som de início ao clicar em JOGAR ===== */
+function playIntroSound() {
+  if (!soundEnabled) return;
+  // acorde de abertura ascendente, em estilo de fanfarra de aventura
+  playTone(392.00, 'triangle', 0.35, 0.00, 0.12);  // G4
+  playTone(523.25, 'triangle', 0.35, 0.12, 0.12);  // C5
+  playTone(659.25, 'triangle', 0.35, 0.24, 0.12);  // E5
+  playTone(783.99, 'triangle', 0.55, 0.36, 0.13);  // G5
+  playTone(1046.5, 'sine',     0.70, 0.36, 0.06);  // C6 (brilho)
+}
+
+</script>
+<script>
+
+    (() => {
+      const gate = document.getElementById('startGate');
+      const enterBtn = document.getElementById('gateEnterBtn');
+      const skipBtn = document.getElementById('gateSkipBtn');
+      const canvas = document.getElementById('goldParticles');
+      const ctx = canvas.getContext('2d');
+
+      let timers = [];
+      let isLeaving = false;
+      let particlesStopped = false;
+
+      function clearTimers() {
+        timers.forEach((id) => window.clearTimeout(id));
+        timers = [];
+      }
+
+      function schedule(fn, ms) {
+        const id = window.setTimeout(fn, ms);
+        timers.push(id);
+      }
+
+      function startSequence() {
+        clearTimers();
+        isLeaving = false;
+        gate.classList.remove('is-leaving', 'gate-stage-2', 'gate-stage-3');
+        gate.classList.add('gate-stage-1');
+        void gate.offsetWidth;
+
+        schedule(() => {
+          if (!isLeaving) {
+            gate.classList.remove('gate-stage-1');
+            gate.classList.add('gate-stage-2');
+          }
+        }, 850);
+
+        schedule(() => {
+          if (!isLeaving) {
+            gate.classList.remove('gate-stage-2');
+            gate.classList.add('gate-stage-3');
+          }
+        }, 2200);
+      }
+
+      function finishGate() {
+        if (isLeaving) return;
+        isLeaving = true;
+        clearTimers();
+        gate.classList.add('is-leaving');
+        window.setTimeout(() => { particlesStopped = true; }, 1500);
+        if (typeof openGameLobby === 'function') openGameLobby();
+      }
+
+      enterBtn.addEventListener('click', finishGate);
+      skipBtn.addEventListener('click', finishGate);
+
+      const particles = [];
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        particles.length = 0;
+        for (let i = 0; i < 38; i++) {
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.9 + 0.6,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -Math.random() * 0.28 - 0.08,
+            alpha: Math.random() * 0.55 + 0.18
+          });
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = window.innerHeight + 10; p.x = Math.random() * window.innerWidth; }
+          if (p.x < -10) p.x = window.innerWidth + 10;
+          if (p.x > window.innerWidth + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 227, 159, ${p.alpha})`;
+          ctx.fill();
+        }
+        if (!particlesStopped) window.requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('DOMContentLoaded', () => {
+        resizeCanvas();
+        initParticles();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          animateParticles();
+        }
+        startSequence();
+      });
+    })();
+  </script>
+
+<div id="flipOverlay" class="hidden" aria-hidden="true"></div>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<!-- TELA DE VITÓRIA: imagem do avatar vencedor + nome e pontuação ao vivo -->
+<div id="victoryScreen" class="hidden" role="dialog" aria-modal="true" aria-label="Vitória">
+  <div class="victory-frame">
+    <img id="victoryImg" src="" alt="">
+    <div class="victory-name" id="victoryName"></div>
+    <div class="victory-points" id="victoryPoints"></div>
+    <button type="button" class="victory-again" aria-label="Jogar novamente" onclick="returnToLobby()"><img src="img/911fe95d.webp" alt="Jogar novamente" draggable="false"></button>
+  </div>
+</div>
+
+<script>
+/* Imagens de vitória por avatar (índice = avatarIdx do jogo) */
+const VICTORY_IMGS = ["img/95c89995.webp", "img/75f85549.webp", "img/e91d152e.webp", "img/82484ef3.webp"];
+
+function fitVictoryName() {
+  const el = document.getElementById('victoryName');
+  let size = 3.0;
+  el.style.fontSize = size + 'cqw';
+  while (el.scrollWidth > el.clientWidth && size > 1.6) {
+    size -= 0.1;
+    el.style.fontSize = size.toFixed(2) + 'cqw';
+  }
+}
+
+function fitVictoryPoints() {
+  const el = document.getElementById('victoryPoints');
+  let size = 1.5;
+  el.style.fontSize = size + 'cqw';
+  while (el.scrollWidth > el.clientWidth && size > 0.8) {
+    size -= 0.05;
+    el.style.fontSize = size.toFixed(2) + 'cqw';
+  }
+}
+
+function showVictory(winner) {
+  const img = VICTORY_IMGS[winner.avatarIdx] ? winner.avatarIdx : 0;
+  document.getElementById('victoryImg').src = VICTORY_IMGS[img];
+  document.getElementById('victoryName').textContent = 'PARABÉNS, ' + String(winner.name).toUpperCase() + '!';
+  document.getElementById('victoryPoints').textContent = 'PONTOS: ' + Number(winner.score || 0).toLocaleString('pt-BR');
+  document.getElementById('victoryScreen').classList.remove('hidden');
+  fitVictoryName();
+  launchConfetti(10000);
+  fitVictoryPoints();
+}
+
+
+/* Confete por 2 segundos, disparado quando a imagem do vencedor aparece */
+let confettiRAF = null;
+function launchConfetti(duration = 10000) {
+  const cv = document.getElementById('confettiCanvas');
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = window.innerWidth * dpr; cv.height = window.innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colors = ['#ffe39f', '#f5c66b', '#d49235', '#ffffff', '#ff6b6b', '#6bd4ff', '#8cff8c'];
+  const pieces = Array.from({ length: 180 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: -20 - Math.random() * window.innerHeight * 0.4,
+    vx: (Math.random() - 0.5) * 3,
+    vy: 2 + Math.random() * 3.5,
+    w: 6 + Math.random() * 6, hgt: 8 + Math.random() * 8,
+    rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.25,
+    c: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  const start = performance.now();
+  if (confettiRAF) cancelAnimationFrame(confettiRAF);
+  function frame(now) {
+    const t = now - start;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const fade = t > duration - 400 ? Math.max(0, (duration - t) / 400) : 1;
+    for (const p of pieces) {
+      p.x += p.vx + Math.sin((t + p.y) / 300) * 0.6;
+      p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.hgt / 2, p.w, p.hgt);
+      ctx.restore();
+    }
+    if (t < duration) confettiRAF = requestAnimationFrame(frame);
+    else { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); confettiRAF = null; }
+  }
+  confettiRAF = requestAnimationFrame(frame);
+}
+
+function hideVictory() {
+  document.getElementById('victoryScreen').classList.add('hidden');
+}
+</script>
+</body>
+</html>
